@@ -136,9 +136,7 @@ tupla `(usuario_id, producto_id)` es única, por lo que no hay duplicados.
 1. Importar `postman/Catalogo_API.postman_collection.json` y
    `postman/Entorno.postman_environment.json`.
 2. Completar `adminPassword` y `jwtSecret` en el entorno con los valores locales de `ADMIN_PASSWORD` y `JWT_SECRET` de `.env`.
-3. Ejecutar la colección completa (29 peticiones, 30 aserciones). Cubre registro,
-   duplicados, login correcto/incorrecto, token vencido, sin token, 403 por rol, CRUD,
-   filtros, validaciones, favoritos, aislamiento A/B y persistencia.
+3. Ejecutar las carpetas 01 a 05 (33 peticiones) y luego la carpeta 06 siguiendo los pasos de la sección Persistencia. La colección completa tiene 35 peticiones y 36 aserciones. Cubre registro, duplicados, login correcto/incorrecto, token vencido, sin token, 403 por rol, CRUD, filtros, validaciones, favoritos, aislamiento A/B y persistencia.
 
 ### Newman (reproducible por terminal)
 
@@ -161,10 +159,16 @@ contiene secretos.
 ### Persistencia
 
 La colección crea `Producto Persistencia` con el administrador y lo agrega a favoritos
-con el usuario A antes del reinicio (`05 - Persistencia antes del reinicio`). El runner
-reinicia Node en el puerto 3100 y verifica, con un nuevo login de A, que el producto
-sigue en `GET /favoritos` (`06 - Persistencia despues del reinicio`). No depende de los
-5 productos de la semilla.
+con el usuario A (`05 - Persistencia antes del reinicio`). Después, el runner levanta un
+proceso nuevo de Node en el puerto 3100, que arranca sin datos en memoria, y verifica con
+un nuevo login de A que el producto sigue en `GET /favoritos`
+(`06 - Persistencia despues del reinicio`). No depende de los 5 productos de la semilla.
+
+Para comprobarlo a mano desde Postman:
+
+1. Ejecutar las carpetas 01 a 05.
+2. Detener Node con Ctrl+C y volver a iniciarlo con `npm start`.
+3. Ejecutar la carpeta 06.
 
 ## Estructura
 
